@@ -34,10 +34,9 @@ jobs:
           mkdir -p _site
           cp docs/site/index.html docs/site/cv.pdf docs/figures/architecture.png \
              docs/report/LOTUS-1-technical-report.pdf _site/
-          touch _site/.nojekyll
           ls -l _site
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - id: deployment
