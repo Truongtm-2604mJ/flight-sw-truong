@@ -12,6 +12,8 @@ authenticated commanding. It comes with its requirements, tests and evidence.
 
 **▶ [Watch the 3-minute demonstration](https://youtu.be/Cp3vAMY7QOk)**: the full scenario operated from Yamcs.
 
+Project page: https://truongtm-2604mj.github.io/flight-sw-truong/ · [Technical report (PDF)](docs/report/LOTUS-1-technical-report.pdf)
+
 1. Boot to NOMINAL, with HK at 1 Hz.
 2. An authenticated TC enables the payload.
 3. A forged TC is rejected silently, with a security event.

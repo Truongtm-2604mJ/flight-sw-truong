@@ -1,0 +1,44 @@
+# LOTUS-1 project page: docs/site/ with the architecture figure and the report, on GitHub Pages.
+# One-time setup: repository Settings -> Pages -> Source: GitHub Actions.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/site/**
+      - docs/figures/architecture.png
+      - docs/report/LOTUS-1-technical-report.pdf
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp docs/site/index.html docs/site/cv.pdf docs/figures/architecture.png \
+             docs/report/LOTUS-1-technical-report.pdf _site/
+          touch _site/.nojekyll
+          ls -l _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
