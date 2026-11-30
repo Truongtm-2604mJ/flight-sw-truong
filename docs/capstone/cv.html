@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tran Manh Truong: CV (LOTUS-1)</title>
+<!-- Source of docs/site/cv.pdf:  python3 docs/capstone/make_cv.py -->
+<style>
+  @page { size: A4; margin: 14mm 17mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #1d2430; font: 10.5pt/1.45 Inter, "DejaVu Sans", sans-serif; }
+  h1 { font-size: 22pt; margin: 0; letter-spacing: -0.01em; }
+  .role { font-size: 11.5pt; color: #1f5fa8; margin: 2px 0 6px; font-weight: 600; }
+  .links { color: #5b6575; font-size: 9.5pt; margin: 0 0 4px; }
+  .links span + span::before { content: "  ·  "; color: #b0b6bf; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .08em; color: #5b6575;
+       border-bottom: 1px solid #e3e6ea; padding-bottom: 3px; margin: 12px 0 6px; }
+  h3 { font-size: 12pt; margin: 0; }
+  .meta { color: #5b6575; font-size: 9.5pt; margin: 1px 0 6px; }
+  p { margin: 0 0 6px; }
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin: 0 0 4px; }
+  li ul { margin-top: 3px; }
+  .skills { display: grid; grid-template-columns: 30mm 1fr; gap: 3px 10px; }
+  .skills b { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Tran Manh Truong</h1>
+<p class="role">Embedded and flight software engineer</p>
+<p class="links">
+  <span>truongtm-2604mj.github.io/flight-sw-truong</span>
+  <span>github.com/Truongtm-2604mJ</span>
+  <span>Demo: youtu.be/Cp3vAMY7QOk</span>
+</p>
+
+<h2>Profile</h2>
+<p>Embedded C engineer focused on spacecraft flight software: real-time tasks on RTEMS, CCSDS / PUS
+TM/TC, fault management, and verification evidence traced from requirement to test.</p>
+
+<h2>Project</h2>
+<h3>LOTUS-1 flight software</h3>
+<p class="meta">Capstone, Spacecraft Software Engineer Program · 2026 · RTEMS 6 / LEON3 (SIS), C99, Python, Yamcs, GitHub Actions</p>
+<p>Flight software for a 12U Earth observation satellite, operated from Yamcs. In the demo it rejects a
+forged command, detects a battery over-temperature, tries three bounded recoveries, goes to SAFE and is
+recovered by an authenticated ground procedure.</p>
+<ul>
+  <li>Integrated a 7-task fixed-priority flight application with CCSDS Space Packets and ECSS PUS-C
+      services 1, 3, 5, 8, 11, 12, 17, 19. Measured on SIS: U = 0.38 (Liu–Layland bound 0.74), every
+      deadline met.</li>
+  <li>Built autonomous FDIR: limit monitors with persistence and hysteresis, heartbeat supervision with
+      bounded restarts, a watchdog, and bounded thermal recovery. 6 fault scenarios verified end to end;
+      detection latency 3.0 s.</li>
+  <li>Generated the NOMINAL / DEGRADED / SAFE mode manager from a YAML model, with completeness checked
+      and a CI job that fails if the code drifts from the model.</li>
+  <li>Added HMAC-SHA-256 command authentication with anti-replay, key rotation and a recovery key;
+      forged commands get no reply. Estimated cost 2.0 ms per command on LEON3.</li>
+  <li>Verification:
+    <ul>
+      <li>30 requirements traced to code and tests; 142 unit, 16 integration and 35 validation tests (also on SIS);</li>
+      <li>96.6 % cumulative line coverage, every uncovered line justified; MC/DC on the FDIR guards;</li>
+      <li>MISRA C:2012 static analysis, every finding dispositioned; CI with a nightly RTEMS / SIS job.</li>
+    </ul>
+  </li>
+  <li>23-page technical report, including its limits: simulated hardware, no redundancy, no independent security review.</li>
+</ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <b>Languages</b><span>C (C99, MISRA C:2012), Python, shell</span>
+  <b>Flight software</b><span>RTEMS 6, LEON3 / SPARC, SIS, rate-monotonic scheduling and response time analysis</span>
+  <b>Space standards</b><span>CCSDS Space Packet, ECSS PUS-C, FDIR, mode management</span>
+  <b>Verification</b><span>Unity, gcov, clang MC/DC, cppcheck, GCC / clang analysers</span>
+  <b>Ground, tooling</b><span>Yamcs, XTCE, Git, GitHub Actions, Make, Linux</span>
+</div>
+
+<h2>Education</h2>
+<p><b>Spacecraft Software Engineer Program</b>, Refonte Learning · 2026 · embedded C, RTOS, TM/TC, FDIR, security, verification.</p>
+</body>
+</html>
